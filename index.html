@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo SKKN – Google Classroom &amp; Padlet (2025–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .tab-btn.active { background: #1d4ed8; color: #fff; box-shadow: 0 2px 8px rgba(29,78,216,.25); }
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <header class="bg-gradient-to-r from-slate-900 via-blue-800 to-teal-700 text-white shadow">
+    <div class="max-w-6xl mx-auto px-5 py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <span class="inline-block text-[11px] uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">
+            Báo cáo phân tích dữ liệu &amp; thực nghiệm • GitHub Pages
+          </span>
+          <h1 class="text-2xl md:text-3xl font-bold leading-snug">
+            Ứng dụng Google Classroom và Padlet để xây dựng môi trường học tập số trong môn Ngữ văn cho học sinh lớp 10 và lớp 11
+          </h1>
+          <p class="text-sm text-blue-100">
+            Đồng tác giả: <strong>GV Đinh Thị Thanh Tâm</strong> (THPT Nguyễn Trung Trực 2) &amp; <strong>GV Dương Thị Ngân</strong> (THCS và THPT Vĩnh Hanh)
+          </p>
+        </div>
+        <div class="no-print flex flex-wrap gap-2 shrink-0">
+          <button onclick="exportAllCSV()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold text-sm px-4 py-2 rounded-lg transition">
+            Tải đủ 3 CSV
+          </button>
+          <button onclick="window.print()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+            In / Xuất PDF
+          </button>
+        </div>
+      </div>
+
+      <nav class="no-print flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/15 text-sm">
+        <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn active px-4 py-2 rounded-lg font-medium transition">Tổng quan &amp; Sơ đồ</button>
+        <button onclick="switchTab('survey')" id="tab-survey" class="tab-btn bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg font-medium transition">Khảo sát (n=117)</button>
+        <button onclick="switchTab('baseline')" id="tab-baseline" class="tab-btn bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg font-medium transition">Mốc nền 2025–2026</button>
+        <button onclick="switchTab('experiment')" id="tab-experiment" class="tab-btn bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg font-medium transition">Thực nghiệm HK1 2026–2027</button>
+        <button onclick="switchTab('conclusions')" id="tab-conclusions" class="tab-btn bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg font-medium transition">Nhận định &amp; HK2</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-8 space-y-8">
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 uppercase">Khảo sát 12/2026</p>
+        <p class="text-3xl font-bold text-blue-700 mt-1">117 phiếu</p>
+        <p class="text-xs text-slate-500 mt-1">NTT 2: 42 • Vĩnh Hanh: 75</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 uppercase">Chuyển biến nhóm A</p>
+        <p class="text-3xl font-bold text-teal-700 mt-1">+0,97</p>
+        <p class="text-xs text-slate-500 mt-1">2,56 → 3,53 (p = 1,52e-11)</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 uppercase">Thực nghiệm HK1</p>
+        <p class="text-3xl font-bold text-indigo-700 mt-1">168 HS</p>
+        <p class="text-xs text-slate-500 mt-1">10A2, 10A4, 11A1, 11A2</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 uppercase">Tỉ lệ Chưa đạt TX4</p>
+        <p class="text-3xl font-bold text-emerald-600 mt-1">0,0%</p>
+        <p class="text-xs text-slate-500 mt-1">Xóa sạch ở cả 4 lớp</p>
+      </div>
+    </section>
+
+    <!-- TAB 1 -->
+    <section id="panel-overview" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Sơ đồ quy trình tích hợp Google Classroom &amp; Padlet</h2>
+            <p class="text-sm text-slate-600">Đặt 4 ảnh PNG cùng thư mục với <code>index.html</code> để hiển thị đầy đủ hình minh họa.</p>
+          </div>
+          <a href="04_so_do_quy_trinh.png" download class="no-print text-xs font-semibold text-blue-700 hover:underline">Tải sơ đồ PNG</a>
+        </div>
+        <figure class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 p-3">
+          <img src="04_so_do_quy_trinh.png" alt="Sơ đồ quy trình tích hợp Google Classroom và Padlet"
+               onerror="this.parentElement.innerHTML='<div class=\'text-sm text-slate-500 py-8 text-center\'>Chưa tìm thấy <strong>04_so_do_quy_trinh.png</strong> cùng thư mục repo.</div>'"
+               class="w-full h-auto rounded-lg" />
+          <figcaption class="text-xs text-slate-500 mt-2 text-center">Hình 1. Quy trình 4 bước phối hợp Google Classroom và Padlet.</figcaption>
+        </figure>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-blue-900 text-lg">Vai trò của Google Classroom</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <li>Phân phối học liệu, khung đọc hiểu, thời hạn nộp rõ ràng.</li>
+            <li>Lưu trữ hồ sơ học tập cá nhân, chấm chữa và phản hồi theo lộ trình.</li>
+            <li>Giảm thất lạc nhiệm vụ (hỗ trợ nhóm 25% HS khó tìm tài liệu).</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-teal-900 text-lg">Vai trò của Padlet</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <li>Trưng bày góc nhìn đa chiều, ghép ý trước khi viết đoạn/bài nghị luận.</li>
+            <li>Hỗ trợ form viết gợi mở giúp HS định hình cấu trúc đoạn văn.</li>
+            <li>Tạo môi trường nhận xét chéo và chỉnh sửa bài sau góp ý.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="panel-survey" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Kết quả khảo sát không gian số (09/12–22/12/2026)</h2>
+            <p class="text-sm text-slate-600">117 phiếu hợp lệ (Vĩnh Hanh: 75; NTT 2: 42). Mã <code>"K"</code> được loại khi tính trung bình.</p>
+          </div>
+          <button onclick="downloadCSV('khao_sat_a_c.csv', surveyCSV)" class="no-print text-xs font-semibold bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg">Tải CSV khảo sát</button>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="h-80"><canvas id="chartSurveyA"></canvas></div>
+          <div class="h-80"><canvas id="chartDifficulties"></canvas></div>
+        </div>
+        <figure class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 p-3">
+          <img src="01_khao_sat_A_B.png" alt="Biểu đồ khảo sát A1-A12 và khó khăn"
+               onerror="this.parentElement.style.display='none'" class="w-full h-auto rounded-lg" />
+          <figcaption class="text-xs text-slate-500 mt-2 text-center">Hình 2. Ảnh biểu đồ khảo sát xuất 300 DPI phục vụ chèn báo cáo.</figcaption>
+        </figure>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <blockquote class="border-l-4 border-blue-600 bg-blue-50/60 p-4 rounded-r-xl text-slate-700">
+            “Nộp bài luyện trên Padlet và các form viết có sẵn giúp em rèn luyện cách viết, form giúp em dễ định hình sắp xếp những gì cần viết hơn.” — <em>Phản hồi D3</em>
+          </blockquote>
+          <blockquote class="border-l-4 border-amber-600 bg-amber-50/60 p-4 rounded-r-xl text-slate-700">
+            “Khi nộp bài, đôi lúc em gặp khó khăn vì bài làm chưa tải lên được, phải thực hiện tải lên nhiều lần mới nộp thành công.” — <em>Phản hồi D4</em>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="panel-baseline" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Mốc nền năm học 2025–2026</h2>
+            <p class="text-sm text-slate-600">10A2 (cô Ngân) chỉ có HK1; 10A3, 10A8, 10A13 có đủ HK1, HK2 và Cả năm.</p>
+          </div>
+          <button onclick="downloadCSV('moc_nen_2025_2026.csv', baselineCSV)" class="no-print text-xs font-semibold bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg">Tải CSV mốc nền</button>
+        </div>
+        <div class="h-80"><canvas id="chartBaseline"></canvas></div>
+        <figure class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 p-3">
+          <img src="02_ket_qua_2025_2026.png" alt="Biểu đồ mốc nền 2025-2026"
+               onerror="this.parentElement.style.display='none'" class="w-full h-auto rounded-lg" />
+          <figcaption class="text-xs text-slate-500 mt-2 text-center">Hình 3. Ảnh biểu đồ mốc nền 2025–2026 xuất 300 DPI.</figcaption>
+        </figure>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-left">
+                <th class="p-3 border-b">Lớp / GV</th>
+                <th class="p-3 border-b text-center">n</th>
+                <th class="p-3 border-b text-center">TB HK1</th>
+                <th class="p-3 border-b text-center">TB HK2</th>
+                <th class="p-3 border-b text-center">TB Cả năm</th>
+                <th class="p-3 border-b text-center">Tốt HK1 → HK2</th>
+                <th class="p-3 border-b text-center">Chưa đạt HK1 → HK2</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="p-3 font-medium">10A2 (Cô Ngân)</td><td class="p-3 text-center">40</td><td class="p-3 text-center">7,20</td><td class="p-3 text-center text-slate-400">—</td><td class="p-3 text-center text-slate-400">—</td><td class="p-3 text-center">30,0% → —</td><td class="p-3 text-center">0,0% → —</td></tr>
+              <tr><td class="p-3 font-medium">10A3 (Cô Ngân)</td><td class="p-3 text-center">44</td><td class="p-3 text-center">6,62</td><td class="p-3 text-center font-semibold text-blue-700">7,13</td><td class="p-3 text-center">6,96</td><td class="p-3 text-center">18,2% → 22,7%</td><td class="p-3 text-center">13,6% → 0,0%</td></tr>
+              <tr><td class="p-3 font-medium">10A8 (Cô Tâm)</td><td class="p-3 text-center">45</td><td class="p-3 text-center">6,38</td><td class="p-3 text-center">6,38</td><td class="p-3 text-center">6,38</td><td class="p-3 text-center">2,2% → 4,4%</td><td class="p-3 text-center">4,4% → 2,2%</td></tr>
+              <tr><td class="p-3 font-medium">10A13 (Cô Tâm)</td><td class="p-3 text-center">44</td><td class="p-3 text-center">6,62</td><td class="p-3 text-center font-semibold text-teal-700">7,36</td><td class="p-3 text-center">7,11</td><td class="p-3 text-center">6,8% → 29,5%</td><td class="p-3 text-center">2,3% → 0,0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="panel-experiment" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Thực nghiệm HK1 năm học 2026–2027 (TX1 → TX4 &amp; GK1)</h2>
+            <p class="text-sm text-slate-600">Cô Tâm: 10A2, 10A4 (NTT 2) • Cô Ngân: 11A1, 11A2 (Vĩnh Hanh).</p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-2 text-xs font-medium">
+            <button onclick="filterSchool('all')" id="f-all" class="px-3 py-1.5 rounded-full bg-blue-700 text-white">Tất cả (4 lớp)</button>
+            <button onclick="filterSchool('ntt2')" id="f-ntt2" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">Khối 10 – NTT 2</button>
+            <button onclick="filterSchool('vh')" id="f-vh" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">Khối 11 – Vĩnh Hanh</button>
+            <button onclick="downloadCSV('thuc_nghiem_hk1_2026_2027.csv', expCSV)" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold">Tải CSV</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="h-80"><canvas id="chartTxTrend"></canvas></div>
+          <div class="h-80"><canvas id="chartTxVsGk"></canvas></div>
+        </div>
+
+        <figure class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 p-3">
+          <img src="03_thuc_nghiem_2026_2027.png" alt="Biểu đồ thực nghiệm 2026-2027"
+               onerror="this.parentElement.style.display='none'" class="w-full h-auto rounded-lg" />
+          <figcaption class="text-xs text-slate-500 mt-2 text-center">Hình 4. Ảnh biểu đồ thực nghiệm HK1 2026–2027 xuất 300 DPI.</figcaption>
+        </figure>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse" id="expTable">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-left">
+                <th class="p-3 border-b">Lớp</th>
+                <th class="p-3 border-b text-center">n</th>
+                <th class="p-3 border-b text-center">TX1</th>
+                <th class="p-3 border-b text-center">TX2</th>
+                <th class="p-3 border-b text-center">TX3</th>
+                <th class="p-3 border-b text-center">TX4</th>
+                <th class="p-3 border-b text-center">GK1</th>
+                <th class="p-3 border-b text-center">Tăng TX1→TX4</th>
+                <th class="p-3 border-b text-center">% HS tăng</th>
+                <th class="p-3 border-b text-center">Wilcoxon p</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr data-group="ntt2"><td class="p-3 font-medium">10A2 (Cô Tâm)</td><td class="p-3 text-center">46</td><td class="p-3 text-center">6,97</td><td class="p-3 text-center">7,40</td><td class="p-3 text-center">7,96</td><td class="p-3 text-center font-semibold">7,68</td><td class="p-3 text-center">7,90</td><td class="p-3 text-center text-emerald-700 font-semibold">+0,72</td><td class="p-3 text-center">63,0%</td><td class="p-3 text-center">1,15e-2</td></tr>
+              <tr data-group="ntt2"><td class="p-3 font-medium">10A4 (Cô Tâm)</td><td class="p-3 text-center">46</td><td class="p-3 text-center">7,03</td><td class="p-3 text-center">7,28</td><td class="p-3 text-center">7,77</td><td class="p-3 text-center font-semibold">8,33</td><td class="p-3 text-center">7,79</td><td class="p-3 text-center text-emerald-700 font-semibold">+1,30</td><td class="p-3 text-center">87,0%</td><td class="p-3 text-center">3,84e-7</td></tr>
+              <tr data-group="vh"><td class="p-3 font-medium">11A1 (Cô Ngân)</td><td class="p-3 text-center">39</td><td class="p-3 text-center">6,64</td><td class="p-3 text-center">6,60</td><td class="p-3 text-center">8,04</td><td class="p-3 text-center font-semibold">8,92</td><td class="p-3 text-center">6,87</td><td class="p-3 text-center text-emerald-700 font-semibold">+2,28</td><td class="p-3 text-center">97,4%</td><td class="p-3 text-center">7,28e-12</td></tr>
+              <tr data-group="vh"><td class="p-3 font-medium">11A2 (Cô Ngân)</td><td class="p-3 text-center">37</td><td class="p-3 text-center">6,49</td><td class="p-3 text-center">6,34</td><td class="p-3 text-center">7,38</td><td class="p-3 text-center font-semibold">8,81</td><td class="p-3 text-center">6,85</td><td class="p-3 text-center text-emerald-700 font-semibold">+2,32</td><td class="p-3 text-center">100,0%</td><td class="p-3 text-center">1,46e-11</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5 -->
+    <section id="panel-conclusions" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Nhận định khoa học &amp; hướng điều chỉnh Học kỳ II</h2>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+            <h3 class="font-bold text-blue-900">1. Hiệu quả điểm quá trình</h3>
+            <p class="mt-1 text-slate-700">TX4 tăng ở cả 4 lớp (+0,72 đến +2,32), độ lệch chuẩn giảm (0,83–1,09), xóa sạch Chưa đạt.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <h3 class="font-bold text-amber-900">2. Khoảng cách TX4 – GK1 khối 11</h3>
+            <p class="mt-1 text-slate-700">Bài kiểm tra tập trung giới hạn thời gian (6,85–6,87) thấp hơn TX4; HK2 cần tăng bài viết nhanh không tra cứu.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200">
+            <h3 class="font-bold text-teal-900">3. Chuẩn hóa tương tác số</h3>
+            <p class="mt-1 text-slate-700">Đưa bước nhận xét chéo theo khung ngắn lên Padlet và hướng dẫn dự phòng tải file để giảm nghẽn kỹ thuật.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-6 border-t border-slate-200">
+    GV Đinh Thị Thanh Tâm &amp; GV Dương Thị Ngân • Dữ liệu khảo sát 12/2026 &amp; sổ điểm 2025–2027
+  </footer>
+
+  <script>
+    const surveyCSV = "Item,Truoc,HienNay,Chenh\n" +
+      [1,2,3,4,5,6,7,8,9,10,11,12].map((i, idx) => {
+        const pre = [2.48,2.49,2.60,2.47,2.50,2.58,2.48,2.42,2.59,2.55,2.53,2.49][idx];
+        const post = [3.69,3.64,3.62,3.58,3.56,3.51,3.58,3.59,3.65,3.65,3.55,3.56][idx];
+        return `A${i},${pre},${post},${(post-pre).toFixed(2)}`;
+      }).join("\n");
+
+    const baselineCSV = "Lop,GV,n,TB_HK1,TB_HK2,TB_CaNam,Tot_HK1,Tot_HK2\n" +
+      "10A2,Co Ngan,40,7.20,,,30.0,\n" +
+      "10A3,Co Ngan,44,6.62,7.13,6.96,18.2,22.7\n" +
+      "10A8,Co Tam,45,6.38,6.38,6.38,2.2,4.4\n" +
+      "10A13,Co Tam,44,6.62,7.36,7.11,6.8,29.5";
+
+    const expCSV = "Lop,GV,n,TX1,TX2,TX3,TX4,GK1,Tang_TX1_TX4,TyLe_Tang\n" +
+      "10A2,Co Tam,46,6.97,7.40,7.96,7.68,7.90,+0.72,63.0%\n" +
+      "10A4,Co Tam,46,7.03,7.28,7.77,8.33,7.79,+1.30,87.0%\n" +
+      "11A1,Co Ngan,39,6.64,6.60,8.04,8.92,6.87,+2.28,97.4%\n" +
+      "11A2,Co Ngan,37,6.49,6.34,7.38,8.81,6.85,+2.32,100.0%";
+
+    function downloadCSV(filename, content) {
+      const blob = new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAllCSV() {
+      downloadCSV("khao_sat_a_c.csv", surveyCSV);
+      setTimeout(() => downloadCSV("moc_nen_2025_2026.csv", baselineCSV), 200);
+      setTimeout(() => downloadCSV("thuc_nghiem_hk1_2026_2027.csv", expCSV), 400);
+    }
+
+    const panels = ['overview', 'survey', 'baseline', 'experiment', 'conclusions'];
+    function switchTab(name) {
+      panels.forEach(p => {
+        document.getElementById('panel-' + p).classList.toggle('hidden', p !== name);
+        document.getElementById('tab-' + p).classList.toggle('active', p === name);
+      });
+    }
+
+    new Chart(document.getElementById('chartSurveyA'), {
+      type: 'bar',
+      data: {
+        labels: ['A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12'],
+        datasets: [
+          { label: 'Trước', data: [2.48,2.49,2.60,2.47,2.50,2.58,2.48,2.42,2.59,2.55,2.53,2.49], backgroundColor: '#94a3b8' },
+          { label: 'Hiện nay', data: [3.69,3.64,3.62,3.58,3.56,3.51,3.58,3.59,3.65,3.65,3.55,3.56], backgroundColor: '#1d4ed8' }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Đối chiếu A1–A12 (Thang 4)' } }, scales: { y: { min: 0, max: 4.2 } } }
+    });
+
+    new Chart(document.getElementById('chartDifficulties'), {
+      type: 'bar',
+      data: {
+        labels: ['Quản lí thời gian','Thao tác app','Không khó khăn','Ngại nhận xét','Tìm tài liệu','Nộp sản phẩm số','Thiếu thiết bị/mạng'],
+        datasets: [{ label: 'Số lượt chọn', data: [35,35,33,29,25,23,22], backgroundColor: '#0f766e' }]
+      },
+      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Khó khăn ghi nhận (n=100 phiếu có B)' }, legend: { display: false } } }
+    });
+
+    new Chart(document.getElementById('chartBaseline'), {
+      type: 'bar',
+      data: {
+        labels: ['10A2 (HK1)', '10A3', '10A8', '10A13'],
+        datasets: [
+          { label: 'HK1', data: [7.20, 6.62, 6.38, 6.62], backgroundColor: '#94a3b8' },
+          { label: 'HK2', data: [null, 7.13, 6.38, 7.36], backgroundColor: '#2563eb' },
+          { label: 'Cả năm', data: [null, 6.96, 6.38, 7.11], backgroundColor: '#0d9488' }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Điểm TB năm học 2025–2026' } }, scales: { y: { min: 0, max: 9.5 } } }
+    });
+
+    const txLines = [
+      { label: '10A2 (NTT 2)', group: 'ntt2', data: [6.97,7.40,7.96,7.68], borderColor: '#2563eb', backgroundColor: '#2563eb', tension: 0.25 },
+      { label: '10A4 (NTT 2)', group: 'ntt2', data: [7.03,7.28,7.77,8.33], borderColor: '#0ea5e9', backgroundColor: '#0ea5e9', tension: 0.25 },
+      { label: '11A1 (Vĩnh Hanh)', group: 'vh', data: [6.64,6.60,8.04,8.92], borderColor: '#0d9488', backgroundColor: '#0d9488', tension: 0.25 },
+      { label: '11A2 (Vĩnh Hanh)', group: 'vh', data: [6.49,6.34,7.38,8.81], borderColor: '#d97706', backgroundColor: '#d97706', tension: 0.25 }
+    ];
+
+    const chartTx = new Chart(document.getElementById('chartTxTrend'), {
+      type: 'line',
+      data: { labels: ['TX1','TX2','TX3','TX4'], datasets: [...txLines] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Diễn biến TX1 → TX4 (HK1 2026–2027)' } }, scales: { y: { min: 5.5, max: 9.6 } } }
+    });
+
+    new Chart(document.getElementById('chartTxVsGk'), {
+      type: 'bar',
+      data: {
+        labels: ['10A2','10A4','11A1','11A2'],
+        datasets: [
+          { label: 'TX1', data: [6.97,7.03,6.64,6.49], backgroundColor: '#94a3b8' },
+          { label: 'GK1', data: [7.90,7.79,6.87,6.85], backgroundColor: '#6366f1' },
+          { label: 'TX4', data: [7.68,8.33,8.92,8.81], backgroundColor: '#16a34a' }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Đối chiếu TX1, GK1 và TX4' } }, scales: { y: { min: 0, max: 10 } } }
+    });
+
+    function filterSchool(g) {
+      ['all','ntt2','vh'].forEach(k => {
+        const b = document.getElementById('f-' + k);
+        b.className = k === g ? 'px-3 py-1.5 rounded-full bg-blue-700 text-white' : 'px-3 py-1.5 rounded-full bg-slate-100 text-slate-700';
+      });
+      chartTx.data.datasets = g === 'all' ? [...txLines] : txLines.filter(d => d.group === g);
+      chartTx.update();
+      document.querySelectorAll('#expTable tbody tr').forEach(tr => {
+        tr.classList.toggle('hidden', g !== 'all' && tr.dataset.group !== g);
+      });
+    }
+  </script>
+</body>
+</html>
