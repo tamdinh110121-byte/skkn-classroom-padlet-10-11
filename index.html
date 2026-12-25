@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Không gian số Ngữ văn 10–11 | Báo cáo Khoa học SKKN</title>
+  <title>Không gian số Ngữ văn 10–11 | Đối chiếu 2 trường (2025–2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -33,9 +33,7 @@
       color: var(--ink);
       line-height: 1.5;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 48px; }
-
-    /* Header khoa học */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 18px 48px; }
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 62%, var(--teal) 100%);
       color: #fff;
@@ -45,111 +43,70 @@
     }
     .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start; }
     .pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 4px 11px;
-      border-radius: 999px;
-      color: #fef3c7;
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 11px; border-radius: 999px; color: #fef3c7;
     }
-    .hero h1 { margin: 10px 0 6px; font-size: clamp(19px, 2.5vw, 27px); font-weight: 800; letter-spacing: -0.01em; }
+    .hero h1 { margin: 10px 0 6px; font-size: clamp(19px, 2.5vw, 27px); font-weight: 800; }
     .hero p { margin: 0; font-size: 13.5px; color: #e2e8f0; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: 1px solid rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12); color: #fff;
+      font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 8px 14px; border-radius: 10px; cursor: pointer;
     }
-    .btn:hover { background: rgba(255,255,255,0.22); }
     .btn-gold { background: #eab308; color: #0f172a; border-color: #eab308; }
-    .btn-gold:hover { background: #facc15; }
-
-    /* Tabs */
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.18); }
     .tab {
-      border: 0;
-      background: rgba(255,255,255,0.1);
-      color: #e2e8f0;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 15px;
-      border-radius: 10px;
-      cursor: pointer;
+      border: 0; background: rgba(255,255,255,0.1); color: #e2e8f0;
+      font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 10px; cursor: pointer;
     }
     .tab.active { background: #fff; color: var(--navy); font-weight: 700; }
 
-    /* KPI */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--navy);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 14px; padding: 16px 18px; }
     .kpi.teal { border-top-color: var(--teal); }
     .kpi.gold { border-top-color: #d97706; }
-    .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
-    .kpi-val { font-size: 28px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
+    .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 27px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
     .kpi-sub { font-size: 12px; color: var(--muted); }
 
-    /* Cards & Grids */
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px 24px;
-      margin-top: 18px;
-      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.04);
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 24px; margin-top: 18px; box-shadow: 0 2px 10px rgba(15, 41, 66, 0.04);
     }
     .card h2 { margin: 0 0 4px; font-size: 19px; color: var(--navy); }
     .card .lead { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+
+    .school-box { border-radius: 14px; padding: 16px 18px; border: 1px solid var(--line); }
+    .school-box.ntt2 { background: #f0f7ff; border-color: #93c5fd; border-left: 5px solid var(--navy); }
+    .school-box.vh { background: var(--teal-bg); border-color: #5eead4; border-left: 5px solid var(--teal); }
+    .school-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+    .school-box ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #334155; }
+    .school-box li { margin-bottom: 4px; }
 
     .axis { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--line); }
     .axis h3 { margin: 0 0 6px; font-size: 14px; }
     .axis p { margin: 0; font-size: 13px; color: #334155; }
     .axis.navy { background: #f0f7ff; border-color: #bfdbfe; }
-    .axis.navy h3 { color: var(--navy); }
     .axis.teal { background: var(--teal-bg); border-color: var(--teal-border); }
-    .axis.teal h3 { color: var(--teal); }
     .axis.gold { background: var(--gold-bg); border-color: var(--gold-border); }
-    .axis.gold h3 { color: var(--gold); }
 
-    /* Tables */
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th { background: var(--navy); color: #fff; font-weight: 600; padding: 11px 13px; text-align: left; }
-    td { padding: 11px 13px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 600; padding: 10px 12px; text-align: left; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
     tbody tr:nth-child(even) { background: #f8fafc; }
     .num { text-align: center; font-variant-numeric: tabular-nums; }
     .pos { color: var(--teal); font-weight: 700; }
-
-    .chart-box { border: 1px solid var(--line); border-radius: 12px; padding: 14px; height: 310px; background: #fff; }
+    .chart-box { border: 1px solid var(--line); border-radius: 12px; padding: 14px; height: 315px; background: #fff; }
     .panel { display: none; }
     .panel.active { display: block; }
     footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
 
-    @media (max-width: 900px) {
-      .kpi-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-    }
-    @media print {
-      .actions, .tabs { display: none; }
-      .panel { display: block !important; }
-      body { background: #fff; }
-    }
+    @media (max-width: 920px) { .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media print { .actions, .tabs { display: none; } .panel { display: block !important; } body { background: #fff; } }
   </style>
 </head>
 <body>
@@ -157,203 +114,150 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <span class="pill">Báo cáo khoa học &amp; thực nghiệm • 2025–2027</span>
-          <h1>Ứng dụng Google Classroom và Padlet xây dựng môi trường học tập số Ngữ văn 10–11</h1>
-          <p>Đồng tác giả: <strong>GV Đinh Thị Thanh Tâm</strong> (THPT Nguyễn Trung Trực 2) &amp; <strong>GV Dương Thị Ngân</strong> (THCS và THPT Vĩnh Hanh)</p>
+          <span class="pill">Báo cáo đối chiếu liên trường • 2025–2027</span>
+          <h1>Không gian số Ngữ văn 10–11: Phân tích riêng từng trường</h1>
+          <p><strong>THPT Nguyễn Trung Trực 2</strong> (GV Đinh Thị Thanh Tâm) &amp; <strong>THCS và THPT Vĩnh Hanh</strong> (GV Dương Thị Ngân)</p>
         </div>
         <div class="actions">
-          <button class="btn btn-gold" onclick="exportExcel()">Xuất bảng Excel (.xlsx)</button>
+          <button class="btn btn-gold" onclick="exportExcel()">Xuất Excel 2 trường (.xlsx)</button>
           <button class="btn" onclick="window.print()">In / Xuất PDF</button>
         </div>
       </div>
       <nav class="tabs">
-        <button class="tab active" onclick="showTab('giai-phap', this)">1. Giải pháp &amp; Quy trình</button>
-        <button class="tab" onclick="showTab('khao-sat', this)">2. Khảo sát đầy đủ (n=117)</button>
-        <button class="tab" onclick="showTab('hieu-qua', this)">3. Hiệu quả 2025–26 &amp; 2026–27</button>
+        <button class="tab active" onclick="showTab('giai-phap', this)">1. Giải pháp &amp; 2 trường</button>
+        <button class="tab" onclick="showTab('khao-sat', this)">2. Khảo sát riêng 2 trường</button>
+        <button class="tab" onclick="showTab('hieu-qua', this)">3. Điểm số 25–26 &amp; 26–27</button>
       </nav>
     </header>
 
     <section class="kpi-grid">
       <div class="kpi">
-        <div class="kpi-lbl">Khảo sát không gian số</div>
-        <div class="kpi-val">117 phiếu</div>
-        <div class="kpi-sub">NTT 2: 42 (K10) • Vĩnh Hanh: 75 (K11)</div>
+        <div class="kpi-lbl">NTT 2 (Khối 10 – 42 phiếu)</div>
+        <div class="kpi-val">2,42 → 3,79</div>
+        <div class="kpi-sub">ΔA = +1,37 • C TB = 3,44/4,0</div>
       </div>
       <div class="kpi teal">
-        <div class="kpi-lbl">Chuyển biến nhóm A</div>
-        <div class="kpi-val">+0,97</div>
-        <div class="kpi-sub">2,56 → 3,53 (Wilcoxon p = 1,52e-11)</div>
+        <div class="kpi-lbl">Vĩnh Hanh (Khối 11 – 75 phiếu)</div>
+        <div class="kpi-val">2,66 → 3,27</div>
+        <div class="kpi-sub">ΔA = +0,61 • C TB = 3,15/4,0</div>
       </div>
       <div class="kpi">
-        <div class="kpi-lbl">Mức đáp ứng nhóm C</div>
-        <div class="kpi-val">3,27 / 4,0</div>
-        <div class="kpi-sub">SD = 0,66 • Cao nhất C2 &amp; C4 (3,34)</div>
+        <div class="kpi-lbl">NTT 2 Thực nghiệm (92 HS)</div>
+        <div class="kpi-val">+0,72 &amp; +1,30</div>
+        <div class="kpi-sub">10A2: 6,97→7,68 • 10A4: 7,03→8,33</div>
       </div>
       <div class="kpi gold">
-        <div class="kpi-lbl">Thực nghiệm HK1 (168 HS)</div>
-        <div class="kpi-val">0,0% yếu</div>
-        <div class="kpi-sub">Xóa sạch Chưa đạt ở TX4 cả 4 lớp</div>
+        <div class="kpi-lbl">Vĩnh Hanh Thực nghiệm (76 HS)</div>
+        <div class="kpi-val">+2,28 &amp; +2,32</div>
+        <div class="kpi-sub">11A1: 6,64→8,92 • 11A2: 6,49→8,81</div>
       </div>
     </section>
 
-    <!-- TAB 1: GIẢI PHÁP -->
+    <!-- TAB 1 -->
     <section id="panel-giai-phap" class="panel active">
       <div class="card">
-        <h2>Kiến trúc giải pháp: Tích hợp có chủ đích Google Classroom &amp; Padlet</h2>
-        <p class="lead">Phân vai rõ ràng giữa quản lý hồ sơ chuẩn hóa và kiến tạo tư duy văn học, gắn liền với vòng lặp sửa bài.</p>
+        <h2>Cách vận hành giải pháp tại từng trường</h2>
+        <p class="lead">Hai trường cùng khung Google Classroom + Padlet nhưng mức độ đồng bộ và trọng tâm hoạt động khác nhau.</p>
 
-        <!-- Sơ đồ SVG nội tuyến (không phụ thuộc file PNG ngoài) -->
-        <div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:#f8fafc;overflow-x:auto;">
-          <svg viewBox="0 0 1060 155" width="100%" style="min-width:680px;display:block;" role="img" aria-label="Sơ đồ quy trình 4 bước">
-            <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4e78"/>
-              </marker>
-            </defs>
-            <rect x="12" y="24" width="225" height="106" rx="12" fill="#0f2942"/>
-            <text x="28" y="54" fill="#fde68a" font-size="11" font-weight="700">BƯỚC 1 • CHUẨN HÓA</text>
-            <text x="28" y="78" fill="#ffffff" font-size="14" font-weight="700">Google Classroom</text>
-            <text x="28" y="102" fill="#cbd5e1" font-size="12">Chủ đề tuần, phiếu mẫu,</text>
-            <text x="28" y="120" fill="#cbd5e1" font-size="12">hạn nộp &amp; lưu trữ cá nhân</text>
-
-            <line x1="237" y1="77" x2="282" y2="77" stroke="#1d4e78" stroke-width="2.5" marker-end="url(#arr)"/>
-
-            <rect x="290" y="24" width="225" height="106" rx="12" fill="#0f766e"/>
-            <text x="306" y="54" fill="#ccfbf1" font-size="11" font-weight="700">BƯỚC 2 • KIẾN TẠO</text>
-            <text x="306" y="78" fill="#ffffff" font-size="14" font-weight="700">Padlet tương tác</text>
-            <text x="306" y="102" fill="#ecfdf5" font-size="12">Form viết gợi mở, ghép ý,</text>
-            <text x="306" y="120" fill="#ecfdf5" font-size="12">trưng bày &amp; nhận xét chéo</text>
-
-            <line x1="515" y1="77" x2="560" y2="77" stroke="#1d4e78" stroke-width="2.5" marker-end="url(#arr)"/>
-
-            <rect x="568" y="24" width="225" height="106" rx="12" fill="#1d4e78"/>
-            <text x="584" y="54" fill="#fef3c7" font-size="11" font-weight="700">BƯỚC 3 • PHẢN HỒI</text>
-            <text x="584" y="78" fill="#ffffff" font-size="14" font-weight="700">Vòng lặp sửa bài</text>
-            <text x="584" y="102" fill="#e2e8f0" font-size="12">Góp ý rubric → chỉnh sửa</text>
-            <text x="584" y="120" fill="#e2e8f0" font-size="12">→ nộp lại hồ sơ hoàn chỉnh</text>
-
-            <line x1="793" y1="77" x2="838" y2="77" stroke="#1d4e78" stroke-width="2.5" marker-end="url(#arr)"/>
-
-            <rect x="846" y="24" width="202" height="106" rx="12" fill="#b45309"/>
-            <text x="862" y="54" fill="#fef3c7" font-size="11" font-weight="700">BƯỚC 4 • ĐÁNH GIÁ</text>
-            <text x="862" y="78" fill="#ffffff" font-size="14" font-weight="700">Minh chứng TX1–TX4</text>
-            <text x="862" y="102" fill="#fffbeb" font-size="12">Đối chiếu liên trường &amp;</text>
-            <text x="862" y="120" fill="#fffbeb" font-size="12">điều chỉnh theo từng lớp</text>
-          </svg>
+        <div class="grid-2">
+          <div class="school-box ntt2">
+            <h3>THPT Nguyễn Trung Trực 2 (Khối 10 – GV Đinh Thị Thanh Tâm)</h3>
+            <ul>
+              <li><strong>Tỷ lệ dùng cả 2 nền tảng:</strong> 39/42 HS (92,9%) → chuyển biến nhóm A rất mạnh (<strong>+1,37</strong>).</li>
+              <li><strong>Hoạt động nổi bật (D2):</strong> Xem học liệu (41), Nộp bài (40), Chỉnh sửa bài sau góp ý (17).</li>
+              <li><strong>Vướng mắc chính (B):</strong> Quản lí hạn nộp (16), Ngại nhận xét chéo (11); 16 HS không có khó khăn đáng kể.</li>
+            </ul>
+          </div>
+          <div class="school-box vh">
+            <h3>THCS và THPT Vĩnh Hanh (Khối 11 – GV Dương Thị Ngân)</h3>
+            <ul>
+              <li><strong>Tỷ lệ dùng cả 2 nền tảng:</strong> 17/75 HS (22,7%); 31 HS chỉ dùng Classroom → ΔA <strong>+0,61</strong>.</li>
+              <li><strong>Hoạt động nổi bật (D2):</strong> Nộp bài (53), Xem học liệu (50), Tạo sản phẩm số (27), Nhận xét bạn (24).</li>
+              <li><strong>Vướng mắc chính (B):</strong> Thao tác trên ứng dụng (28), Quản lí hạn nộp (19), Ngại nhận xét chéo (18).</li>
+            </ul>
+          </div>
         </div>
 
         <div class="grid-3">
-          <div class="axis navy">
-            <h3>Trục 1: Google Classroom</h3>
-            <p>Giao khung đọc hiểu, kiểm soát hạn nộp, lưu trữ bài cá nhân, phản hồi riêng theo lộ trình và giảm thất lạc học liệu.</p>
-          </div>
-          <div class="axis teal">
-            <h3>Trục 2: Padlet mở</h3>
-            <p>Kích hoạt tranh luận văn học, ghép ý theo form gợi mở, trưng bày sản phẩm số và nhận xét chéo trực quan.</p>
-          </div>
-          <div class="axis gold">
-            <h3>Trục 3: Vòng lặp sửa bài</h3>
-            <p>Chuyển từ “nộp xong là hết” sang “nhận góp ý → chỉnh sửa → đánh giá quá trình TX1–TX4”, kéo nhóm yếu lên đều.</p>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Vấn đề thực tế trong dạy Ngữ văn số</th>
-                <th>Giải pháp thiết kế trong sáng kiến</th>
-                <th>Minh chứng hiệu quả đo được</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Quản lý hạn nộp &amp; tìm tài liệu</strong> (35% &amp; 25%)</td>
-                <td>Chuẩn hóa chủ đề theo tuần trên Classroom; ghim mẫu phiếu &amp; deadline cố định.</td>
-                <td class="pos">93 lượt nộp bài, 91 lượt xem học liệu; A1 tăng +1,21.</td>
-              </tr>
-              <tr>
-                <td><strong>Ngại chia sẻ, lúng túng định hình đoạn</strong> (29%)</td>
-                <td>Dùng form viết có sẵn và bảng ghép ý trên Padlet trước khi viết hoàn chỉnh.</td>
-                <td class="pos">35 lượt sửa sau góp ý, 33 nhận xét bạn; TX4 đạt 0% yếu.</td>
-              </tr>
-              <tr>
-                <td><strong>Phân hóa trình độ giữa 2 trường &amp; 2 khối</strong></td>
-                <td>Đồng bộ rubric, đối chiếu liên trường NTT 2 – Vĩnh Hanh; phân tầng bài tập.</td>
-                <td class="pos">SD giảm từ 1,12–1,60 (TX1) xuống 0,83–1,09 (TX4).</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="axis navy"><h3>Trục 1: Google Classroom</h3><p>Giao khung đọc hiểu, hạn nộp, lưu hồ sơ cá nhân.</p></div>
+          <div class="axis teal"><h3>Trục 2: Padlet mở</h3><p>Form viết gợi mở, ghép ý, trưng bày &amp; nhận xét chéo.</p></div>
+          <div class="axis gold"><h3>Trục 3: Vòng lặp sửa bài</h3><p>Nhận góp ý → chỉnh sửa → đánh giá TX1–TX4.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: KHẢO SÁT -->
+    <!-- TAB 2 -->
     <section id="panel-khao-sat" class="panel">
       <div class="card">
-        <h2>Phân tích đầy đủ khảo sát không gian số (n = 117)</h2>
-        <p class="lead">Loại mã “K” khi tính trung bình; kiểm định cặp Wilcoxon cho A1–A12 và đối chiếu 2 trường.</p>
-        <div class="grid-2">
-          <div class="chart-box"><canvas id="chartA"></canvas></div>
-          <div class="chart-box"><canvas id="chartC"></canvas></div>
-        </div>
+        <h2>So sánh khảo sát A1–A12 (Hiện nay) giữa 2 trường</h2>
+        <p class="lead">NTT 2 duy trì mặt bằng 3,73–3,95 ở tất cả 12 tiêu chí; Vĩnh Hanh ở mức 3,22–3,39 (nền đầu cao hơn: 2,66 so với 2,42).</p>
+        <div class="chart-box"><canvas id="chartSchoolA"></canvas></div>
+
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Tiêu chí</th><th class="num">n cặp</th><th class="num">Trước (SD)</th><th class="num">Hiện nay (SD)</th><th class="num">Chênh lệch</th><th class="num">Wilcoxon p</th></tr>
+              <tr>
+                <th>Tiêu chí</th>
+                <th class="num">NTT 2 Trước</th><th class="num">NTT 2 Nay</th><th class="num">Δ NTT 2</th>
+                <th class="num">Vĩnh Hanh Trước</th><th class="num">Vĩnh Hanh Nay</th><th class="num">Δ Vĩnh Hanh</th>
+              </tr>
             </thead>
-            <tbody id="tblA"></tbody>
+            <tbody id="tblSchoolA"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: HIỆU QUẢ 2 NĂM -->
+    <!-- TAB 3 -->
     <section id="panel-hieu-qua" class="panel">
       <div class="card">
-        <h2>Đối chiếu hiệu quả năm trước (2025–2026) và năm nay (HK1 2026–2027)</h2>
-        <p class="lead">So sánh mốc nền 2025–2026 với diễn biến TX1 → TX4 và GK1 ở 4 lớp thực nghiệm (n = 168).</p>
+        <h2>Đối chiếu điểm số 2 năm học theo từng trường</h2>
+        <p class="lead">Lưu ý: Mốc nền 2025–2026 gồm 10A8, 10A13 (NTT 2) và 10A2, 10A3 (cô Ngân — 10A2 chỉ có HK1). Thực nghiệm HK1 2026–2027 gồm 10A2, 10A4 (NTT 2) và 11A1, 11A2 (Vĩnh Hanh).</p>
+
         <div class="grid-2">
-          <div class="chart-box"><canvas id="chartBase"></canvas></div>
-          <div class="chart-box"><canvas id="chartExp"></canvas></div>
+          <div class="chart-box"><canvas id="chartNtt2"></canvas></div>
+          <div class="chart-box"><canvas id="chartVh"></canvas></div>
         </div>
+
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Lớp (HK1 26–27)</th><th class="num">n</th><th class="num">TX1</th><th class="num">TX2</th><th class="num">TX3</th><th class="num">TX4</th><th class="num">GK1</th><th class="num">Δ TX1→TX4</th><th class="num">% HS tăng</th></tr>
+              <tr>
+                <th>Trường</th><th>Lớp</th><th>Giai đoạn</th><th class="num">n</th>
+                <th class="num">TX1 / HK1</th><th class="num">TX2 / HK2</th><th class="num">TX3 / Năm</th><th class="num">TX4</th><th class="num">GK1</th><th class="num">Δ / % Tăng</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><td><strong>10A2</strong> (NTT 2)</td><td class="num">46</td><td class="num">6,97</td><td class="num">7,40</td><td class="num">7,96</td><td class="num">7,68</td><td class="num">7,90</td><td class="num pos">+0,72</td><td class="num">63,0%</td></tr>
-              <tr><td><strong>10A4</strong> (NTT 2)</td><td class="num">46</td><td class="num">7,03</td><td class="num">7,28</td><td class="num">7,77</td><td class="num">8,33</td><td class="num">7,79</td><td class="num pos">+1,30</td><td class="num">87,0%</td></tr>
-              <tr><td><strong>11A1</strong> (Vĩnh Hanh)</td><td class="num">39</td><td class="num">6,64</td><td class="num">6,60</td><td class="num">8,04</td><td class="num">8,92</td><td class="num">6,87</td><td class="num pos">+2,28</td><td class="num">97,4%</td></tr>
-              <tr><td><strong>11A2</strong> (Vĩnh Hanh)</td><td class="num">37</td><td class="num">6,49</td><td class="num">6,34</td><td class="num">7,38</td><td class="num">8,81</td><td class="num">6,85</td><td class="num pos">+2,32</td><td class="num">100,0%</td></tr>
+              <tr><td><strong>NTT 2</strong></td><td>10A8</td><td>Nền 25–26</td><td class="num">45</td><td class="num">6,38</td><td class="num">6,38</td><td class="num">6,38</td><td class="num">—</td><td class="num">—</td><td class="num">0,00</td></tr>
+              <tr><td><strong>NTT 2</strong></td><td>10A13</td><td>Nền 25–26</td><td class="num">44</td><td class="num">6,62</td><td class="num">7,36</td><td class="num">7,11</td><td class="num">—</td><td class="num">—</td><td class="num pos">+0,74 (HK2)</td></tr>
+              <tr><td><strong>NTT 2</strong></td><td>10A2</td><td>HK1 26–27</td><td class="num">46</td><td class="num">6,97</td><td class="num">7,40</td><td class="num">7,96</td><td class="num">7,68</td><td class="num">7,90</td><td class="num pos">+0,72 (63,0%)</td></tr>
+              <tr><td><strong>NTT 2</strong></td><td>10A4</td><td>HK1 26–27</td><td class="num">46</td><td class="num">7,03</td><td class="num">7,28</td><td class="num">7,77</td><td class="num">8,33</td><td class="num">7,79</td><td class="num pos">+1,30 (87,0%)</td></tr>
+
+              <tr><td><strong>Vĩnh Hanh</strong></td><td>10A2</td><td>Nền 25–26 (HK1)</td><td class="num">40</td><td class="num">7,20</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">Chỉ có HK1</td></tr>
+              <tr><td><strong>Vĩnh Hanh</strong></td><td>10A3</td><td>Nền 25–26</td><td class="num">44</td><td class="num">6,62</td><td class="num">7,13</td><td class="num">6,96</td><td class="num">—</td><td class="num">—</td><td class="num pos">+0,51 (HK2)</td></tr>
+              <tr><td><strong>Vĩnh Hanh</strong></td><td>11A1</td><td>HK1 26–27</td><td class="num">39</td><td class="num">6,64</td><td class="num">6,60</td><td class="num">8,04</td><td class="num">8,92</td><td class="num">6,87</td><td class="num pos">+2,28 (97,4%)</td></tr>
+              <tr><td><strong>Vĩnh Hanh</strong></td><td>11A2</td><td>HK1 26–27</td><td class="num">37</td><td class="num">6,49</td><td class="num">6,34</td><td class="num">7,38</td><td class="num">8,81</td><td class="num">6,85</td><td class="num pos">+2,32 (100,0%)</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <footer>GV Đinh Thị Thanh Tâm &amp; GV Dương Thị Ngân • Dữ liệu khảo sát 12/2026 &amp; sổ điểm 2025–2027</footer>
+    <footer>GV Đinh Thị Thanh Tâm (NTT 2) &amp; GV Dương Thị Ngân (Vĩnh Hanh) • Dữ liệu tách riêng 2 trường</footer>
   </div>
 
   <script>
-    const A = [
-      ['A1',77,2.48,0.80,3.69,0.63,'+1,21','2,85e-11'],
-      ['A2',83,2.49,0.89,3.64,0.64,'+1,14','4,11e-11'],
-      ['A3',84,2.60,0.89,3.62,0.64,'+1,02','4,31e-10'],
-      ['A4',81,2.47,0.87,3.58,0.70,'+1,11','4,26e-10'],
-      ['A5',82,2.50,0.91,3.56,0.77,'+1,06','3,40e-10'],
-      ['A6',84,2.58,0.96,3.51,0.77,'+0,93','6,23e-8'],
-      ['A7',79,2.48,0.85,3.58,0.71,'+1,10','1,21e-10'],
-      ['A8',78,2.42,0.83,3.59,0.65,'+1,17','9,09e-11'],
-      ['A9',79,2.59,0.87,3.65,0.66,'+1,05','6,54e-10'],
-      ['A10',80,2.55,0.93,3.65,0.68,'+1,10','2,76e-10'],
-      ['A11',83,2.53,0.94,3.55,0.74,'+1,02','9,67e-10'],
-      ['A12',81,2.49,0.92,3.56,0.72,'+1,06','1,54e-9']
-    ];
-    document.getElementById('tblA').innerHTML = A.map(r =>
-      `<tr><td><strong>${r[0]}</strong></td><td class="num">${r[1]}</td><td class="num">${r[2].toFixed(2)} (${r[3].toFixed(2)})</td><td class="num">${r[4].toFixed(2)} (${r[5].toFixed(2)})</td><td class="num pos">${r[6]}</td><td class="num">${r[7]}</td></tr>`
-    ).join('');
+    const ITEMS = ['A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12'];
+    const NTT_PRE  = [2.43,2.37,2.39,2.35,2.42,2.53,2.43,2.29,2.50,2.46,2.46,2.37];
+    const NTT_POST = [3.95,3.83,3.78,3.77,3.78,3.83,3.73,3.77,3.83,3.85,3.77,3.73];
+    const VH_PRE   = [2.61,2.61,2.77,2.56,2.61,2.58,2.51,2.61,2.68,2.57,2.60,2.62];
+    const VH_POST  = [3.37,3.39,3.33,3.31,3.22,3.22,3.27,3.29,3.38,3.34,3.23,3.33];
+
+    document.getElementById('tblSchoolA').innerHTML = ITEMS.map((it, i) => {
+      const dN = (NTT_POST[i] - NTT_PRE[i]).toFixed(2);
+      const dV = (VH_POST[i] - VH_PRE[i]).toFixed(2);
+      return `<tr><td><strong>${it}</strong></td><td class="num">${NTT_PRE[i].toFixed(2)}</td><td class="num">${NTT_POST[i].toFixed(2)}</td><td class="num pos">+${dN}</td><td class="num">${VH_PRE[i].toFixed(2)}</td><td class="num">${VH_POST[i].toFixed(2)}</td><td class="num pos">+${dV}</td></tr>`;
+    }).join('');
 
     function showTab(name, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -362,67 +266,47 @@
       btn.classList.add('active');
     }
 
-    new Chart(document.getElementById('chartA'), {
+    new Chart(document.getElementById('chartSchoolA'), {
       type: 'bar',
       data: {
-        labels: A.map(r => r[0]),
+        labels: ITEMS,
         datasets: [
-          { label: 'Trước', data: A.map(r => r[2]), backgroundColor: '#94a3b8' },
-          { label: 'Hiện nay', data: A.map(r => r[4]), backgroundColor: '#0f2942' }
+          { label: 'NTT 2 (K10 – Hiện nay)', data: NTT_POST, backgroundColor: '#0f2942' },
+          { label: 'Vĩnh Hanh (K11 – Hiện nay)', data: VH_POST, backgroundColor: '#0f766e' }
         ]
       },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Đối chiếu A1–A12 (Thang 4)' } }, scales: { y: { min: 0, max: 4.2 } } }
+      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'So sánh A1–A12 (Hiện nay) giữa 2 trường' } }, scales: { y: { min: 0, max: 4.2 } } }
     });
 
-    new Chart(document.getElementById('chartC'), {
-      type: 'bar',
-      data: {
-        labels: ['C1','C2','C3','C4','C5','C6','C7','C8','C9'],
-        datasets: [{ label: 'Điểm TB', data: [3.31,3.34,3.29,3.34,3.20,3.19,3.27,3.26,3.20], backgroundColor: '#0f766e' }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Mức đáp ứng C1–C9 (TB = 3,27)' }, legend: { display: false } }, scales: { y: { min: 0, max: 4 } } }
-    });
-
-    new Chart(document.getElementById('chartBase'), {
-      type: 'bar',
-      data: {
-        labels: ['10A2 (HK1)','10A3','10A8','10A13'],
-        datasets: [
-          { label: 'HK1', data: [7.20,6.62,6.38,6.62], backgroundColor: '#94a3b8' },
-          { label: 'HK2', data: [null,7.13,6.38,7.36], backgroundColor: '#1d4e78' },
-          { label: 'Cả năm', data: [null,6.96,6.38,7.11], backgroundColor: '#0f766e' }
-        ]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Mốc nền 2025–2026' } }, scales: { y: { min: 0, max: 9.5 } } }
-    });
-
-    new Chart(document.getElementById('chartExp'), {
+    new Chart(document.getElementById('chartNtt2'), {
       type: 'line',
       data: {
-        labels: ['TX1','TX2','TX3','TX4'],
+        labels: ['TX1', 'TX2', 'TX3', 'TX4', 'GK1'],
         datasets: [
-          { label: '10A2', data: [6.97,7.40,7.96,7.68], borderColor: '#0f2942', tension: 0.25 },
-          { label: '10A4', data: [7.03,7.28,7.77,8.33], borderColor: '#0284c7', tension: 0.25 },
-          { label: '11A1', data: [6.64,6.60,8.04,8.92], borderColor: '#0f766e', tension: 0.25 },
-          { label: '11A2', data: [6.49,6.34,7.38,8.81], borderColor: '#d97706', tension: 0.25 }
+          { label: '10A2 (NTT 2)', data: [6.97,7.40,7.96,7.68,7.90], borderColor: '#0f2942', tension: 0.25 },
+          { label: '10A4 (NTT 2)', data: [7.03,7.28,7.77,8.33,7.79], borderColor: '#d97706', tension: 0.25 }
         ]
       },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Diễn biến TX1 → TX4 (HK1 2026–2027)' } }, scales: { y: { min: 5.5, max: 9.6 } } }
+      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'THPT Nguyễn Trung Trực 2 – HK1 2026–2027' } }, scales: { y: { min: 6, max: 9.2 } } }
+    });
+
+    new Chart(document.getElementById('chartVh'), {
+      type: 'line',
+      data: {
+        labels: ['TX1', 'TX2', 'TX3', 'TX4', 'GK1'],
+        datasets: [
+          { label: '11A1 (Vĩnh Hanh)', data: [6.64,6.60,8.04,8.92,6.87], borderColor: '#0f766e', tension: 0.25 },
+          { label: '11A2 (Vĩnh Hanh)', data: [6.49,6.34,7.38,8.81,6.85], borderColor: '#0284c7', tension: 0.25 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'THCS & THPT Vĩnh Hanh – HK1 2026–2027' } }, scales: { y: { min: 5.8, max: 9.6 } } }
     });
 
     function exportExcel() {
       const wb = XLSX.utils.book_new();
-      const wsA = XLSX.utils.aoa_to_sheet([['Item','n_pair','Truoc','Truoc_SD','HienNay','HienNay_SD','Chenh','Wilcoxon_p'], ...A]);
-      const wsE = XLSX.utils.aoa_to_sheet([
-        ['Lop','n','TX1','TX2','TX3','TX4','GK1','Tang'],
-        ['10A2',46,6.97,7.40,7.96,7.68,7.90,'+0.72'],
-        ['10A4',46,7.03,7.28,7.77,8.33,7.79,'+1.30'],
-        ['11A1',39,6.64,6.60,8.04,8.92,6.87,'+2.28'],
-        ['11A2',37,6.49,6.34,7.38,8.81,6.85,'+2.32']
-      ]);
-      XLSX.utils.book_append_sheet(wb, wsA, 'KhaoSat_A');
-      XLSX.utils.book_append_sheet(wb, wsE, 'ThucNghiem_HK1');
-      XLSX.writeFile(wb, 'SKKN_KhongGianSo_2025_2027.xlsx');
+      const rows = ITEMS.map((it, i) => [it, NTT_PRE[i], NTT_POST[i], +(NTT_POST[i]-NTT_PRE[i]).toFixed(2), VH_PRE[i], VH_POST[i], +(VH_POST[i]-VH_PRE[i]).toFixed(2)]);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Item','NTT2_Truoc','NTT2_Nay','NTT2_Delta','VH_Truoc','VH_Nay','VH_Delta'], ...rows]), 'KhaoSat_2Truong');
+      XLSX.writeFile(wb, 'SKKN_DoiChieu_2Truong.xlsx');
     }
   </script>
 </body>
